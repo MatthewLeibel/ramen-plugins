@@ -1,7 +1,7 @@
 {
   "name": "ramen-memory",
   "displayName": "RAMen Memory",
-  "version": "1.6.1",
+  "version": "1.6.3",
   "description": "One memory for Claude, ChatGPT and your other AI apps: Claude saves what you tell it and looks it up when it matters, and long chats continue in a fresh one on far fewer tokens. The newest fact holds, and you can delete anything.",
   "author": {
     "name": "RAMen",

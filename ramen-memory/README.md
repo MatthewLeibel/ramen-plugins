@@ -1,9 +1,8 @@
 # RAMen Memory for Claude
 
-RAMen Memory gives Claude one memory that follows you across Claude's apps, ChatGPT, your devices and your local AI.
-While you chat, Claude saves the lasting things you tell it (your people, your work, your rules and how you like
-things) and looks them up when they matter, so you stop explaining yourself again in every new chat. When something
-changes, the newer note wins, and when the memory has nothing, Claude says so instead of guessing.
+One memory that follows you across Claude, ChatGPT, your devices and your local AI. Claude saves the lasting things
+you tell it and looks them up when they matter, so you stop repeating yourself in every new chat. The newest fact
+wins, and when the memory has nothing, Claude says so instead of guessing.
 
 ![RAMen](assets/ramen-256.png)
 
@@ -13,47 +12,50 @@ In Claude Code:
 
     /plugin install ramen-memory --marketplace MatthewLeibel/ramen-plugins
 
-Then connect it once and sign in with your RAMen license key: RAMen Free, or RAMen Pro with its 14-day trial (get one
-at https://getramenai.com/#plans).
+On Claude Code older than 2.1.275:
 
-In claude.ai and the Claude desktop and phone apps, add it as a custom connector instead: Settings > Customize >
-Connectors > Add > Add custom connector, with the address https://ramen-online.matthewsleibel.workers.dev/mcp. Then
-add the one line from https://getramenai.com/#online-setup to Settings > Your Claude > Instructions: without it,
-Claude uses its own memory unless you name RAMen; with it, Claude checks RAMen before answering anything about you
-and saves what you tell it, in every chat (we tried both on claude.ai).
+    /plugin marketplace add MatthewLeibel/ramen-plugins
+    /plugin install ramen-memory@ramen
+
+Sign in once: type `/mcp`, choose ramen-memory, press Enter and paste your RAMen license key (RAMen Free, or RAMen Pro
+with a 14-day trial: https://getramenai.com/#plans). Test it: ask "What does RAMen know about me?"
+
+Updates are off by default for marketplaces other than Claude Code's own. Turn them on in `/plugin` > Marketplaces >
+ramen > Enable auto-update.
+
+This plugin is for Claude Code. How RAMen works in claude.ai and in the Claude apps is shown at
+https://getramenai.com/claude/.
+
+## Try it
+
+- "Remember that my sister's birthday is 14 March and that she loves gardening."
+- "What do you know about how I like my emails?"
+- "This session is getting long. Save it to RAMen so that I can go on in a fresh one."
 
 ## What it does
 
-- `recall`: looks up what you told Claude or your other AI apps before, with RAMen's own lookup, oldest first so the
-  newest holds, with your profile card (how you like answers) and your must-know facts first.
-- `remember`: saves a lasting fact you tell Claude, in your words. A guess Claude makes about you waits for your OK on
-  your RAMen page before it is used. Ask for a must-know fact ("always keep in mind that I'm allergic to peanuts")
-  and it is one of the up to 12 that every app with RAMen Memory gets with every lookup.
-- `save_thread`, `resume_thread` and `recall_thread` (RAMen Endless): save where a long session stands, continue it in
-  a fresh session or another app, and find a detail or a draft in it.
+- `recall`: finds what you told any of your AI apps, with how you like your answers and your must-know facts first.
+- `remember`: saves a lasting fact, in your words. Guesses wait for your OK. Must-know facts (up to 12; 3 on RAMen
+  Free) go to every app with every lookup.
+- `save_thread`, `resume_thread`, `recall_thread` (RAMen Endless): save a long session, continue it fresh or in
+  another app, and find a detail in it. With RAMen Pro a long session is also saved as it grows, about every 15
+  messages; you can switch that off.
 - `forget`: deletes what you ask Claude to forget.
-- `memory_status`: your profile card, how much is kept, guesses waiting for your OK, open items, saved sessions and
-  linked computers; when you ask, it also changes RAMen's settings (automatic checkpoints on or off, or a sensitive
-  topic off).
-- In Claude Code, the skill tells Claude when to use them: before answering anything that depends on you, and when
-  you share something it should keep. In claude.ai, the line in your instructions does that.
+- `memory_status`: what RAMen keeps, guesses waiting, open items and saved sessions; it can also change settings
+  when you ask.
 
-## What it sends and where
+The skill tells Claude when to use them.
 
-- The plugin connects Claude to RAMen Online (https://ramen-online.matthewsleibel.workers.dev/mcp), RAMen's MCP
-  server on Cloudflare, over HTTPS with OAuth. You sign in with your RAMen license key; RAMen keeps only a one-way
-  hash of it.
-- Claude sends RAMen Online only what it saves (a note, a saved session) and what it looks up, never
-  your whole conversations. Your memory is kept encrypted at rest, never read, sold or used for training.
-- With RAMen on a computer, `ramen online` links it to the same memory: what RAMen Sleep learns from your local
-  conversations goes up, and what you told Claude comes down to your local models. To keep everything on your
-  computer instead, use RAMen's local connector (`ramen connect claude-desktop`, or `claude mcp add ramen-memory --
-  ramen mcp`).
-- Delete it any time: ask Claude to forget something, or delete notes and saved sessions on your RAMen page
-  (https://ramen-online.matthewsleibel.workers.dev/app). To delete everything at once, run `ramen online --forget`
-  on a computer linked with RAMen Desktop, or write to support@getramenai.com.
+## Privacy
 
-## Privacy and support
+- RAMen Online (https://ramen-online.matthewsleibel.workers.dev/mcp) runs on Cloudflare, connected over HTTPS with
+  OAuth. Your key is kept as a one-way hash; the copy used to re-check your plan is encrypted.
+- The plugin runs nothing on your computer. Claude sends RAMen only what it saves and what it looks up, never whole
+  conversations. Your memory is encrypted at rest, and never read, sold or used for training.
+- With RAMen Pro you can keep your memory on your own computer (On my devices). Claude still reaches it through the
+  same server while that computer is on.
+- Delete anything any time: ask Claude, or use your RAMen page
+  (https://ramen-online.matthewsleibel.workers.dev/app), where Settings > Delete everything removes it all.
 
-Privacy policy: https://getramenai.com/privacy.html Terms: https://getramenai.com/terms.html. Questions:
-support@getramenai.com.
+Privacy policy: https://getramenai.com/privacy.html · Terms: https://getramenai.com/terms.html ·
+Help: support@getramenai.com

@@ -11,7 +11,7 @@
     {
       "name": "ramen-memory",
       "source": "./ramen-memory",
-      "description": "Your own memory for Claude, kept in your RAMen account online (and on your own computer only if you link RAMen Desktop): Claude looks up what you told it before and saves the lasting things you tell it."
+      "description": "One memory for Claude, ChatGPT and your other AI apps: Claude saves what you tell it and looks it up when it matters, and long chats continue in a fresh one on far fewer tokens. The newest fact holds, and you can delete anything."
     }
   ]
 }
